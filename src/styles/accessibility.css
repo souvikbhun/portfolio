@@ -1,0 +1,49 @@
+/* ==========================================================================
+   09. Focus & Reduced Motion
+   ========================================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 3px;
+}
+
+.next-page-dark a:focus-visible,
+.next-page-dark button:focus-visible,
+.next-page-dark input:focus-visible,
+.next-page-dark select:focus-visible,
+.next-page-dark textarea:focus-visible {
+    outline-color: var(--accent-lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .brands-track {
+        animation: none;
+    }
+}
+
+.editorial-line-input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--accent-lime);
+    box-shadow: 0 2px 0 0 var(--accent-lime);
+}
+
+.border-bottom {
+    border-bottom: 1px solid var(--border-hairline);
+}
+

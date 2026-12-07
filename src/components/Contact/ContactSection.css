@@ -1,0 +1,168 @@
+/* ==========================================================================
+   07. Contact & Dark CTA Band — MexDot next-page v-dark
+   ========================================================================== */
+
+.next-page-dark {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    padding: 104px 0 44px;
+}
+
+.next-page-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-bottom: 48px;
+    margin-bottom: 52px;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.next-page-title {
+    font-family: var(--heading-font);
+    font-size: clamp(3.2rem, 7.2vw, 6.2rem);
+    line-height: 0.96;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+}
+
+.contact-grid-row {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 56px;
+    align-items: start;
+    margin-bottom: 72px;
+}
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.contact-info-item h6 {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 6px;
+}
+
+.contact-info-item a,
+.contact-info-item span.info-text {
+    font-family: var(--body-font);
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    display: inline-block;
+}
+
+.contact-info-item a:hover {
+    color: var(--accent-lime);
+}
+
+.copy-email-inline {
+    margin-left: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.copy-email-inline:hover,
+.copy-email-inline.is-copied {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: var(--ink-primary);
+}
+
+.contact-social-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-dark);
+}
+
+.contact-social-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-social-links a:hover {
+    color: var(--accent-lime);
+}
+
+/* Minimal Hairline Contact Form (Zero Heavy Boxes) */
+.editorial-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.editorial-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 4px;
+}
+
+.editorial-line-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 10px 0;
+    font-family: var(--body-font);
+    font-size: 15px;
+    color: #ffffff;
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.25s ease;
+}
+
+.editorial-line-input::placeholder {
+    color: rgba(255, 255, 255, 0.32);
+}
+
+.editorial-line-input:focus {
+    border-bottom-color: var(--accent-lime);
+}
+
+.editorial-line-input option {
+    background: #171717;
+    color: #ffffff;
+}
+
+.form-feedback {
+    display: none;
+    padding: 12px 0;
+    font-size: 13.5px;
+}
+
+.form-feedback.is-success {
+    display: block;
+    color: var(--accent-lime);
+}
+
+.form-feedback.is-error {
+    display: block;
+    color: #ff8e8e;
+}
+

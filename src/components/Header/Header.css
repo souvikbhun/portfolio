@@ -1,0 +1,318 @@
+/* ==========================================================
+   Header & Navigation — Minimal Editorial Bar & Overlay
+   ========================================================== */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.site-header.is-scrolled {
+    background: rgba(243, 243, 243, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--border-hairline);
+}
+
+.header-bar {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    transition: height 0.35s ease;
+}
+
+.site-header.is-scrolled .header-bar {
+    height: 68px;
+}
+
+/* Brand Mark (SB | UI/UX Designer Logo) */
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink-primary);
+    flex-shrink: 0;
+}
+
+.brand-logo-img {
+    height: 42px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s ease;
+}
+
+.site-header.is-scrolled .brand-logo-img {
+    height: 36px;
+}
+
+.brand-mark:hover .brand-logo-img {
+    transform: scale(1.03);
+}
+
+.brand-logo-img.is-inverted {
+    height: 38px;
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.brand-logo-img--footer {
+    height: 34px;
+}
+
+/* Desktop Navigation */
+.site-nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link-item {
+    position: relative;
+    display: inline-block;
+    padding: 6px 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    transition: color 0.25s ease;
+}
+
+.nav-link-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--ink-primary);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-item:hover,
+.nav-link-item.is-active {
+    color: var(--ink-primary);
+}
+
+.nav-link-item:hover::after,
+.nav-link-item.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+
+/* Mobile Menu Trigger */
+.nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    background: transparent;
+    padding: 8px 0;
+    color: var(--ink-primary);
+    cursor: pointer;
+}
+
+.nav-toggle-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.nav-toggle-lines {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 24px;
+}
+
+.toggle-line {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: var(--ink-primary);
+    transition: transform 0.3s ease;
+}
+
+.nav-toggle-lines .toggle-line:last-child {
+    width: 70%;
+    margin-left: auto;
+}
+
+/* Full-Screen Dark Editorial Mobile Overlay */
+.mobile-nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(17, 17, 17, 0.92);
+    color: #ffffff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-16px);
+    transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+}
+
+.mobile-nav-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+.mobile-overlay-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.overlay-close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 6px 0;
+}
+
+.overlay-close-btn i {
+    font-size: 20px;
+}
+
+.mobile-overlay-list {
+    list-style: none;
+    padding: 24px 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mobile-nav-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 16px;
+    font-family: var(--heading-font);
+    font-size: clamp(2.1rem, 8vw, 3.2rem);
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.86);
+    padding: 4px 0;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.mobile-nav-link span {
+    font-family: var(--body-font);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent-lime);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.is-active {
+    color: var(--accent-lime);
+    transform: translateX(8px);
+}
+
+.mobile-overlay-foot {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.overlay-email {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.overlay-socials {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.overlay-socials a {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.overlay-socials a:hover {
+    color: var(--accent-lime);
+}
+
+@media (max-width: 1199.98px) {
+    .nav-list {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .site-nav {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .header-bar {
+        height: 64px;
+    }
+
+    .site-header.is-scrolled .header-bar {
+        height: 60px;
+    }
+
+    .brand-logo-img {
+        height: 34px;
+    }
+
+    .site-header.is-scrolled .brand-logo-img {
+        height: 32px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .brand-logo-img {
+        height: 30px;
+    }
+
+    .brand-logo-img.is-inverted {
+        height: 32px;
+    }
+}
+

@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Souvik Portfolio — Base Styles, Rhythm & Editorial Typography
+   ========================================================================== */
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1320px;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.75;
+    font-weight: 400;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background: var(--ink-primary);
+    color: #ffffff;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+h1, h2, h3, h4,
+.font-display {
+    font-family: var(--heading-font);
+    font-weight: 600;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+}
+
+h5, h6 {
+    font-family: var(--body-font);
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==========================================================================
+   Section Rhythm & Editorial Typography
+   ========================================================================== */
+
+.section-band {
+    padding: var(--section-space) 0;
+    position: relative;
+}
+
+.section-surface {
+    background-color: var(--bg-surface);
+}
+
+.section-assistant {
+    background-color: var(--bg-assistant);
+}
+
+.section-canvas {
+    background-color: var(--bg-canvas);
+}
+
+.section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 15px 5px 5px;
+    border-radius: 999px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--body-font);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    margin-bottom: 18px;
+}
+
+.section-surface .section-eyebrow,
+.case-modal-content .section-eyebrow {
+    background-color: var(--bg-canvas);
+}
+
+.section-eyebrow .eyebrow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0px;
+    border-radius: 999px;
+    background-color: var(--ink-primary);
+    color: var(--accent-lime);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1;
+}
+
+.section-eyebrow::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-lime);
+    border: 1px solid var(--ink-primary);
+    flex-shrink: 0;
+}
+
+.section-eyebrow.is-dark {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.section-eyebrow.is-dark .eyebrow-num {
+    background-color: var(--accent-lime);
+    color: var(--ink-primary);
+}
+
+.section-eyebrow.is-dark::after {
+    border-color: transparent;
+}
+
+.section-title {
+    font-family: var(--heading-font);
+    font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    margin: 0;
+}
+
+.section-lead {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-secondary);
+}
+

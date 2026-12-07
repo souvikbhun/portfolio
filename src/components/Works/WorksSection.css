@@ -1,0 +1,29 @@
+/* ==========================================================================
+   05. Selected Works — MexDot our-work Editorial Showcase
+   ========================================================================== */
+
+.projects-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 52px;
+}
+
+.projects-header-lead {
+    max-width: 420px;
+}
+
+.works-editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.works-archive-cta {
+    margin-top: 44px;
+    display: flex;
+    justify-content: center;
+}
+

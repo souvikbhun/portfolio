@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Souvik Portfolio — Design Tokens & CSS Custom Properties
+   ========================================================================== */
+
+:root {
+    --bg-canvas: #F3F3F3;
+    --bg-assistant: #E9E9E9;
+    --bg-surface: #FFFFFF;
+    --bg-dark: #111111;
+    --bg-dark-elevated: #171717;
+    --ink-primary: #111111;
+    --ink-secondary: #505050;
+    --ink-muted: #8C8C8C;
+    --border-hairline: #DCDCDC;
+    --border-dark: rgba(255, 255, 255, 0.16);
+    --accent-lime: #B3DE4F;
+    --accent-lime-dark: #8EB82D;
+
+    --heading-font: "Antonio", sans-serif;
+    --body-font: "Nunito Sans", sans-serif;
+    --script-font: "Satisfy", cursive;
+
+    --section-space: 112px;
+    --transition-editorial: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+

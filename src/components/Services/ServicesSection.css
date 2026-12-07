@@ -1,0 +1,131 @@
+/* ==========================================================================
+   03. Services Section — MexDot services-accordion
+   ========================================================================== */
+
+.editorial-accordion .accordion-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border-hairline);
+    border-radius: 0;
+    transition: background-color 0.35s ease;
+}
+
+.editorial-accordion .accordion-item:last-child {
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+    background-color: #B3DE4F;
+}
+
+.editorial-accordion .accordion-button {
+    background: transparent;
+    box-shadow: none;
+    padding: 32px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--ink-primary);
+}
+
+.editorial-accordion .accordion-button:not(.collapsed) {
+    background: transparent;
+    color: var(--ink-primary);
+    box-shadow: none;
+}
+
+.editorial-accordion .accordion-button::after {
+    display: none;
+}
+
+.service-row-left {
+    display: flex;
+    align-items: baseline;
+    gap: 26px;
+}
+
+.service-index {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+}
+
+.service-name {
+    font-family: var(--heading-font);
+    font-size: clamp(2.1rem, 3.4vw, 2.8rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    transition: transform 0.35s ease;
+}
+
+.editorial-accordion .accordion-button:hover .service-name {
+    transform: translateX(8px);
+}
+
+.service-arrow {
+    font-size: 28px;
+    color: var(--ink-primary);
+    transform: rotate(45deg);
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+    flex-shrink: 0;
+}
+
+.editorial-accordion .accordion-button:not(.collapsed) .service-arrow {
+    transform: rotate(-45deg);
+}
+
+.editorial-accordion .accordion-body {
+    padding: 0 24px 36px 70px;
+}
+
+.editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-index,
+.editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-detail-desc,
+.editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-spec-list li::after {
+    color: var(--ink-primary);
+}
+
+.editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-spec-list,
+.editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-spec-list li {
+    border-color: rgba(17, 17, 17, 0.18);
+}
+
+.service-detail-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.service-detail-desc {
+    font-size: 15px;
+    color: var(--ink-secondary);
+    line-height: 1.8;
+    margin: 0;
+}
+
+.service-spec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-hairline);
+}
+
+.service-spec-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-hairline);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.service-spec-list li::after {
+    content: "\2197";
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+

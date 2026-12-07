@@ -1,0 +1,49 @@
+/* MexDot footer-personal Pill */
+.footer-personal {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    border-radius: 100px;
+    padding: 22px 34px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-personal .links ul {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.footer-personal .links ul li a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+}
+
+.footer-personal .links ul li a:hover {
+    color: var(--ink-secondary);
+}
+
+.footer-personal .copyright {
+    font-size: 13px;
+    text-align: right;
+    color: var(--ink-secondary);
+}
+
+.footer-personal .copyright p {
+    margin: 0;
+}
+
+.footer-personal .copyright a {
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+

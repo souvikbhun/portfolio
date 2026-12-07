@@ -1,0 +1,157 @@
+/* ==========================================================================
+   04. Skills & Tools — Hairline Editorial Spec Index
+   ========================================================================== */
+
+.skills-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+}
+
+.skill-filter-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+}
+
+.skill-tab-btn {
+    position: relative;
+    border: none;
+    background: transparent;
+    padding: 6px 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.skill-tab-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--ink-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+}
+
+.skill-tab-btn:hover,
+.skill-tab-btn.is-active {
+    color: var(--ink-primary);
+}
+
+.skill-tab-btn.is-active::after {
+    transform: scaleX(1);
+}
+
+.skills-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+}
+
+.skill-spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 16px;
+    border-top: 1px solid var(--border-hairline);
+    transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.skill-spec-row.is-hidden {
+    display: none;
+}
+
+.skill-spec-row.is-span-full {
+    grid-column: 1 / -1;
+}
+
+.skill-spec-row:hover {
+    padding-left: 24px;
+    background-color: #B3DE4F;
+}
+
+.skill-spec-row:hover .skill-spec-text p,
+.skill-spec-row:hover .skill-spec-scope {
+    color: var(--ink-primary);
+}
+
+.skill-spec-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.skill-icon-mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--ink-primary);
+    font-size: 20px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.skill-spec-row:hover .skill-icon-mark {
+    background: var(--bg-surface);
+    border-color: #00000000;
+}
+
+.skill-icon-mark svg {
+    width: 22px;
+    height: 22px;
+}
+
+.skill-icon-mark img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+}
+
+.skill-spec-text h3 {
+    font-family: var(--body-font);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin: 0 0 3px;
+}
+
+.skill-spec-text p {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.skill-spec-scope {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+}
+
+.skills-bottom-rule {
+    border-top: 1px solid var(--border-hairline);
+}
+

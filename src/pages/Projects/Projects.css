@@ -1,0 +1,157 @@
+/* ==========================================================================
+   05B. All Projects Archive Page (row > col-md-4)
+   ========================================================================== */
+
+.projects-archive-hero {
+    padding: 132px 0 42px;
+    background-color: var(--bg-canvas);
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.projects-archive-meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.projects-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.projects-count-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+}
+
+.project-grid-col.is-hidden {
+    display: none;
+}
+
+.work-card--compact {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.work-card--compact:hover,
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active {
+    transform: translateY(-4px);
+    border-color: var(--ink-primary);
+    box-shadow: 0 18px 38px rgba(17, 17, 17, 0.08);
+}
+
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-media img {
+    transform: scale(1.05);
+    filter: none;
+}
+
+.work-card--compact .work-media {
+    aspect-ratio: 16 / 10;
+    flex-shrink: 0;
+}
+
+.work-card--compact .work-post-bar {
+    position: static;
+    flex: 1;
+    border-radius: 0;
+    background: var(--bg-surface);
+    backdrop-filter: none;
+    padding: 18px 20px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.work-card--compact:hover .work-post-bar,
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-post-bar {
+    transform: none;
+    background: #B3DE4F;
+}
+
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-post-bar .work-cat-list span {
+    background: #111111;
+    color: #fff;
+}
+
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-arrow-btn {
+    background: var(--ink-primary);
+    color: #ffffff;
+    transform: rotate(45deg);
+}
+
+.work-compact-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.work-compact-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+}
+
+.work-compact-year {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+}
+
+.work-card--compact:hover .work-compact-num,
+.work-card--compact:hover .work-compact-year,
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-compact-num,
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-compact-year {
+    color: var(--ink-primary);
+}
+
+.work-card--compact .work-post-title {
+    font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+    line-height: 1.25;
+}
+
+.work-compact-summary {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.work-card--compact:hover .work-compact-summary,
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-compact-summary {
+    color: var(--ink-primary);
+}
+
+.work-card--compact .work-post-meta {
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-hairline);
+}
+
+.work-card--compact:hover .work-post-meta,
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-post-meta {
+    border-top-color: rgba(17, 17, 17, 0.18);
+}
+
