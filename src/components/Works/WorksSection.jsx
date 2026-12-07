@@ -32,7 +32,7 @@ export default function WorksSection({ onSelectProject }) {
 
                 <div className="works-archive-cta reveal-up">
                     <GooeyButton
-                        label={`View All ${PORTFOLIO_PROJECTS.length} Projects`}
+                        label={`View All Projects`}
                         variant="dark"
                         to="/projects"
                     />
