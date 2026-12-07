@@ -15,6 +15,15 @@
     display: none !important;
 }
 
+.dsn-btn-shape.is-disabled {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.dsn-btn-shape .button:disabled {
+    cursor: not-allowed;
+}
+
 .dsn-btn-shape.rotate-icon .icon svg {
     transform: rotate(90deg);
 }

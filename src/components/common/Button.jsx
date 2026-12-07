@@ -18,6 +18,7 @@ export function GooeyButton({
     to,
     type,
     onClick,
+    disabled = false,
     external = false,
     id,
     wrapperId,
@@ -38,7 +39,7 @@ export function GooeyButton({
     let control;
     if (type) {
         control = (
-            <button type={type} className="button" id={id} onClick={onClick} aria-label={ariaLabel} {...cursorProps}>
+            <button type={type} className="button" id={id} onClick={onClick} disabled={disabled} aria-label={ariaLabel} {...cursorProps}>
                 {innerContent}
             </button>
         );
@@ -70,7 +71,7 @@ export function GooeyButton({
 
     return (
         <div
-            className={`dsn-btn dsn-btn-shape btn-${variant}`}
+            className={`dsn-btn dsn-btn-shape btn-${variant}${disabled ? ' is-disabled' : ''}`}
             id={wrapperId}
             hidden={hidden}
         >

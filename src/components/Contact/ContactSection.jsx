@@ -12,6 +12,7 @@ export default function ContactSection({ selectedServicePreset }) {
     const [service, setService] = useState('UI/UX Design');
     const [message, setMessage] = useState('');
     const [isCopied, setIsCopied] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [feedback, setFeedback] = useState(null);
     const copyTimerRef = useRef(null);
 
@@ -64,8 +65,11 @@ export default function ContactSection({ selectedServicePreset }) {
         }
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        if (isSubmitting) {
+            return;
+        }
 
         const trimmedName = name.trim();
         const trimmedEmail = email.trim();
@@ -80,22 +84,46 @@ export default function ContactSection({ selectedServicePreset }) {
             return;
         }
 
-        const subject = encodeURIComponent(`[Portfolio Inquiry] ${service} — from ${trimmedName}`);
-        const body = encodeURIComponent(
-            `Name: ${trimmedName}\nEmail: ${trimmedEmail}\nProject Type: ${service}\n\nBrief:\n${trimmedMessage}`
-        );
-        const mailtoHref = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+        setIsSubmitting(true);
+        setFeedback(null);
 
-        setFeedback({
-            type: 'success',
-            name: trimmedName,
-            mailtoHref,
-        });
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: trimmedName,
+                    email: trimmedEmail,
+                    service,
+                    message: trimmedMessage,
+                }),
+            });
 
-        setName('');
-        setEmail('');
-        setService('UI/UX Design');
-        setMessage('');
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok || !data.ok) {
+                throw new Error(data.error || 'Failed to send your inquiry. Please try again.');
+            }
+
+            setFeedback({
+                type: 'success',
+                name: trimmedName,
+            });
+
+            setName('');
+            setEmail('');
+            setService('UI/UX Design');
+            setMessage('');
+        } catch (err) {
+            setFeedback({
+                type: 'error',
+                text: err?.message || 'Unable to send your inquiry right now. Please try emailing directly.',
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -226,7 +254,12 @@ export default function ContactSection({ selectedServicePreset }) {
                             </div>
 
                             <div className="pt-2">
-                                <GooeyButton label="Send Inquiry" variant="light" type="submit" />
+                                <GooeyButton
+                                    label={isSubmitting ? 'Sending...' : 'Send Inquiry'}
+                                    variant="light"
+                                    type="submit"
+                                    disabled={isSubmitting}
+                                />
                             </div>
 
                             <div
@@ -240,17 +273,7 @@ export default function ContactSection({ selectedServicePreset }) {
                                 {feedback?.type === 'error' && feedback.text}
                                 {feedback?.type === 'success' && (
                                     <>
-                                        Thanks, <strong>{feedback.name}</strong> — your inquiry is ready.{' '}
-                                        <a
-                                            href={feedback.mailtoHref}
-                                            style={{
-                                                color: 'inherit',
-                                                textDecoration: 'underline',
-                                                marginLeft: '4px',
-                                            }}
-                                        >
-                                            Open in Mail App
-                                        </a>
+                                        Thanks, <strong>{feedback.name}</strong> — your inquiry has been sent.
                                     </>
                                 )}
                             </div>
