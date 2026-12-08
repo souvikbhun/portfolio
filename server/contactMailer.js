@@ -4,8 +4,6 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_SERVICE_LENGTH = 120;
-const MIN_MESSAGE_LENGTH = 10;
-const MAX_MESSAGE_LENGTH = 5000;
 
 function stripHeaderLineBreaks(value) {
     return String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
@@ -30,18 +28,17 @@ export function validateContactPayload(payload) {
     const service = stripHeaderLineBreaks(payload.service) || 'General Inquiry';
     const message = String(payload.message ?? '').trim();
 
-    if (!name || !EMAIL_REGEX.test(email) || message.length < MIN_MESSAGE_LENGTH) {
+    if (!name || !EMAIL_REGEX.test(email) || !message) {
         return {
             valid: false,
-            error: 'Please provide your name, a valid email address, and a brief note (at least 10 characters).',
+            error: 'Please provide your name, a valid email address, and a brief note.',
         };
     }
 
     if (
         name.length > MAX_NAME_LENGTH ||
         email.length > MAX_EMAIL_LENGTH ||
-        service.length > MAX_SERVICE_LENGTH ||
-        message.length > MAX_MESSAGE_LENGTH
+        service.length > MAX_SERVICE_LENGTH
     ) {
         return {
             valid: false,

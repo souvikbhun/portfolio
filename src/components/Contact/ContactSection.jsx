@@ -76,10 +76,10 @@ export default function ContactSection({ selectedServicePreset }) {
         const trimmedMessage = message.trim();
         const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
 
-        if (!trimmedName || !emailValid || trimmedMessage.length < 10) {
+        if (!trimmedName || !emailValid || !trimmedMessage) {
             setFeedback({
                 type: 'error',
-                text: 'Please provide your name, a valid email address, and a brief note (at least 10 characters).',
+                text: 'Please provide your name, a valid email address, and a brief note.',
             });
             return;
         }
