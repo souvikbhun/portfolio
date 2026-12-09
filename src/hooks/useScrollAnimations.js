@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Initializes GSAP hero reveal, floating portrait, scroll-triggered reveals,
+ * Initializes GSAP hero reveal, scroll-triggered reveals,
  * education parallax image, and About arrow float within a scoped gsap.context().
  */
 export function useScrollAnimations(containerRef) {
@@ -28,17 +28,6 @@ export function useScrollAnimations(containerRef) {
                     stagger: 0.08,
                     ease: 'power3.out',
                     clearProps: 'transform,opacity',
-                });
-            }
-
-            const portraitFrame = root.querySelector('.hero-portrait-frame');
-            if (portraitFrame) {
-                gsap.to(portraitFrame, {
-                    y: -6,
-                    duration: 3.2,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: 'sine.inOut',
                 });
             }
 

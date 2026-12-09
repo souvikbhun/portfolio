@@ -119,7 +119,7 @@
     }
 
     .education-photo-frame {
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 3 / 3;
         margin-bottom: 24px;
     }
 
@@ -227,13 +227,13 @@
     }
 
     .brands-strip {
-        flex-direction: column;
-        align-items: stretch;
+        /* flex-direction: column; */
+        /* align-items: stretch; */
         margin-top: 32px;
     }
 
     .brands-strip-label {
-        width: 100%;
+        width: 30%;
         border-right: none;
         border-bottom: 1px solid var(--border-hairline);
         padding: 16px 0;
