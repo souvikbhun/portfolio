@@ -90,7 +90,7 @@
 }
 
 #projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-arrow-btn {
-    background: var(--ink-primary);
+    background: #111111;
     color: #ffffff;
     transform: rotate(45deg);
 }
@@ -118,9 +118,11 @@
 
 .work-card--compact:hover .work-compact-num,
 .work-card--compact:hover .work-compact-year,
+.work-card--compact:hover .work-post-title,
 #projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-compact-num,
-#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-compact-year {
-    color: var(--ink-primary);
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-compact-year,
+#projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-post-title {
+    color: #111111;
 }
 
 .work-card--compact .work-post-title {
@@ -141,7 +143,19 @@
 
 .work-card--compact:hover .work-compact-summary,
 #projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-compact-summary {
-    color: var(--ink-primary);
+    color: #111111;
+}
+
+:root[data-theme="dark"] .work-card--compact .work-post-bar,
+body.v-dark .work-card--compact .work-post-bar {
+    background: var(--bg-surface);
+}
+
+:root[data-theme="dark"] .work-card--compact:hover .work-post-bar,
+body.v-dark .work-card--compact:hover .work-post-bar,
+:root[data-theme="dark"] #projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-post-bar,
+body.v-dark #projectsGrid:not(:has(.work-card--compact:hover)) .work-card--compact.is-active .work-post-bar {
+    background: #B3DE4F;
 }
 
 .work-card--compact .work-post-meta {

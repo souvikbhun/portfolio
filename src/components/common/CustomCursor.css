@@ -102,3 +102,18 @@
     }
 }
 
+:root[data-theme="dark"] .cb-cursor::before,
+body.v-dark .cb-cursor::before {
+    background: #F4F4F2;
+}
+
+:root[data-theme="dark"] .cb-cursor.-text::before,
+body.v-dark .cb-cursor.-text::before {
+    background: var(--accent-lime);
+}
+
+:root[data-theme="dark"] .cb-cursor.-text .cb-cursor-text,
+body.v-dark .cb-cursor.-text .cb-cursor-text {
+    color: #111111;
+}
+

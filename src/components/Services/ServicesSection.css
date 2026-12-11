@@ -80,10 +80,13 @@
     padding: 0 24px 36px 70px;
 }
 
+.editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-name,
+.editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-arrow,
 .editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-index,
 .editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-detail-desc,
+.editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-spec-list li,
 .editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-spec-list li::after {
-    color: var(--ink-primary);
+    color: #111111;
 }
 
 .editorial-accordion .accordion-item:has(.accordion-button:not(.collapsed)) .service-spec-list,

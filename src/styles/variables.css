@@ -24,3 +24,17 @@
     --transition-editorial: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root[data-theme="dark"],
+body.v-dark {
+    --bg-canvas: #0E0E0E;
+    --bg-assistant: #181818;
+    --bg-surface: #151515;
+    --bg-dark: #090909;
+    --bg-dark-elevated: #171717;
+    --ink-primary: #F4F4F2;
+    --ink-secondary: #B4B4B0;
+    --ink-muted: #848480;
+    --border-hairline: rgba(255, 255, 255, 0.12);
+    --border-dark: rgba(255, 255, 255, 0.14);
+}
+

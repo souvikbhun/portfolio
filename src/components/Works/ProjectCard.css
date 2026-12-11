@@ -5,7 +5,7 @@
     position: relative;
     border-radius: 16px;
     overflow: hidden;
-    background: #fff;
+    background: var(--bg-surface);
     cursor: pointer;
 }
 
@@ -71,6 +71,10 @@
     background: #B3DE4F;
 }
 
+.work-card:hover .work-post-title {
+    color: #111111;
+}
+
 .work-post-title {
     font-family: var(--heading-font);
     font-size: clamp(1.15rem, 1.7vw, 1.45rem);
@@ -130,13 +134,23 @@
 }
 
 .work-card:hover .work-arrow-btn {
-    background: var(--ink-primary);
+    background: #111111;
     color: #ffffff;
     transform: rotate(45deg);
 }
 
 .work-card .work-arrow-btn:hover {
     background: var(--accent-lime);
-    color: var(--ink-primary);
+    color: #111111;
+}
+
+:root[data-theme="dark"] .work-post-bar,
+body.v-dark .work-post-bar {
+    background: rgba(21, 21, 21, 0.92);
+}
+
+:root[data-theme="dark"] .work-card:hover .work-post-bar,
+body.v-dark .work-card:hover .work-post-bar {
+    background: #B3DE4F;
 }
 

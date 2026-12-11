@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Right-Side Floating Visitor Counter Icon & Hover Card
+   ========================================================================== */
+
+.visitor-dock {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 990;
+    display: flex;
+    align-items: center;
+}
+
+.visitor-trigger-btn {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--border-hairline);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--ink-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.08);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.visitor-dock:hover .visitor-trigger-btn,
+.visitor-dock.is-open .visitor-trigger-btn,
+.visitor-trigger-btn:focus-visible {
+    background: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: var(--accent-lime);
+    transform: scale(1.06);
+}
+
+.visitor-trigger-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-lime);
+    border: 1.5px solid var(--bg-surface);
+    transition: border-color 0.3s ease;
+}
+
+.visitor-dock:hover .visitor-trigger-dot,
+.visitor-dock.is-open .visitor-trigger-dot {
+    border-color: var(--ink-primary);
+}
+
+.visitor-tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(10px);
+    min-width: 156px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--bg-dark);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 40px rgba(17, 17, 17, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
+}
+
+.visitor-tooltip::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    background: var(--bg-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.visitor-dock:hover .visitor-tooltip,
+.visitor-dock:focus-within .visitor-tooltip,
+.visitor-dock.is-open .visitor-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+.visitor-tooltip-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 4px;
+}
+
+.visitor-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-lime);
+    box-shadow: 0 0 0 3px rgba(179, 222, 79, 0.25);
+    flex-shrink: 0;
+}
+
+.visitor-tooltip-count {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--accent-lime);
+}
+
+.visitor-tooltip-sub {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 2px;
+}
+
+:root[data-theme="dark"] .visitor-trigger-btn,
+body.v-dark .visitor-trigger-btn {
+    background: rgba(21, 21, 21, 0.92);
+    border-color: var(--border-hairline);
+    color: var(--ink-primary);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .visitor-dock:hover .visitor-trigger-btn,
+body.v-dark .visitor-dock:hover .visitor-trigger-btn,
+:root[data-theme="dark"] .visitor-dock.is-open .visitor-trigger-btn,
+body.v-dark .visitor-dock.is-open .visitor-trigger-btn,
+:root[data-theme="dark"] .visitor-trigger-btn:focus-visible,
+body.v-dark .visitor-trigger-btn:focus-visible {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #111111;
+}
+
+:root[data-theme="dark"] .visitor-tooltip,
+body.v-dark .visitor-tooltip {
+    background: #1B1B1B;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="dark"] .visitor-tooltip::after,
+body.v-dark .visitor-tooltip::after {
+    background: #1B1B1B;
+    border-top-color: rgba(255, 255, 255, 0.14);
+    border-right-color: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 1199.98px) {
+    .visitor-dock {
+        top: auto;
+        bottom: 18px;
+        right: 16px;
+        transform: none;
+    }
+
+    .visitor-trigger-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    .visitor-trigger-dot {
+        top: 7px;
+        right: 7px;
+    }
+}

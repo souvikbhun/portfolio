@@ -35,7 +35,7 @@ body {
 
 ::selection {
     background: var(--ink-primary);
-    color: #ffffff;
+    color: var(--bg-surface);
 }
 
 a {

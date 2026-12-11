@@ -83,9 +83,10 @@
     background-color: #B3DE4F;
 }
 
+.skill-spec-row:hover .skill-spec-text h3,
 .skill-spec-row:hover .skill-spec-text p,
 .skill-spec-row:hover .skill-spec-scope {
-    color: var(--ink-primary);
+    color: #111111;
 }
 
 .skill-spec-left {

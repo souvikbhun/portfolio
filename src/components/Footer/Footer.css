@@ -47,3 +47,8 @@
     color: var(--ink-primary);
 }
 
+:root[data-theme="dark"] .footer-personal,
+body.v-dark .footer-personal {
+    border: 1px solid var(--border-hairline);
+}
+

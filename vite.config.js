@@ -2,18 +2,24 @@ import 'dotenv/config';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { handleContactRequest } from './server/contactMailer.js';
+import { handleVisitorRequest } from './server/visitorCounter.js';
 
-function contactMailerMiddleware() {
+function portfolioApiMiddleware() {
   const middleware = (req, res, next) => {
     const pathname = req.url?.split('?')[0];
-    if (pathname !== '/api/contact') {
-      return next();
+    if (pathname === '/api/contact') {
+      handleContactRequest(req, res).catch(next);
+      return;
     }
-    handleContactRequest(req, res).catch(next);
+    if (pathname === '/api/visitors') {
+      handleVisitorRequest(req, res).catch(next);
+      return;
+    }
+    next();
   };
 
   return {
-    name: 'contact-mailer-api',
+    name: 'portfolio-api',
     configureServer(server) {
       server.middlewares.use(middleware);
     },
@@ -24,6 +30,6 @@ function contactMailerMiddleware() {
 }
 
 export default defineConfig({
-  plugins: [react(), contactMailerMiddleware()],
+  plugins: [react(), portfolioApiMiddleware()],
   assetsInclude: ['**/*.PNG'],
 });

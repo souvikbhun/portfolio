@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { NAV_ITEMS, MOBILE_NAV_ITEMS, SOCIAL_LINKS } from '../../data/portfolioContent';
 import { useLenis } from '../../hooks/useLenis';
+import { useTheme } from '../../hooks/useTheme';
 import { resolveAsset } from '../../utils/assets';
 import './Header.css';
 
@@ -11,6 +12,7 @@ export default function Header() {
     const { pathname } = useLocation();
     const navigate = useNavigate();
     const { scrollToTarget, stop, start } = useLenis();
+    const { isDark, isTransitioning, toggleTheme } = useTheme();
 
     const isHomePage = pathname === '/';
     const [isScrolled, setIsScrolled] = useState(false);
@@ -160,61 +162,82 @@ export default function Header() {
                             />
                         </Link>
 
-                        {/* Desktop Editorial Navigation */}
-                        <nav className="site-nav" aria-label="Primary Navigation">
-                            <ul className="nav-list">
-                                {NAV_ITEMS.map((item) => {
-                                    const isWorksOnArchive = !isHomePage && item.section === 'works';
-                                    const isActive = isHomePage
-                                        ? activeSection === item.section
-                                        : isWorksOnArchive;
+                        {/* Desktop Editorial Navigation & Theme Toggle */}
+                        <div className="header-actions">
+                            <nav className="site-nav" aria-label="Primary Navigation">
+                                <ul className="nav-list">
+                                    {NAV_ITEMS.map((item) => {
+                                        const isWorksOnArchive = !isHomePage && item.section === 'works';
+                                        const isActive = isHomePage
+                                            ? activeSection === item.section
+                                            : isWorksOnArchive;
 
-                                    if (isWorksOnArchive) {
+                                        if (isWorksOnArchive) {
+                                            return (
+                                                <li key={item.section}>
+                                                    <Link
+                                                        to="/projects"
+                                                        className={`nav-link-item${isActive ? ' is-active' : ''}`}
+                                                        data-section={item.section}
+                                                    >
+                                                        {item.label}
+                                                    </Link>
+                                                </li>
+                                            );
+                                        }
+
                                         return (
                                             <li key={item.section}>
-                                                <Link
-                                                    to="/projects"
+                                                <a
+                                                    href={isHomePage ? item.hash : `/${item.hash}`}
                                                     className={`nav-link-item${isActive ? ' is-active' : ''}`}
                                                     data-section={item.section}
+                                                    onClick={(e) => handleSectionClick(e, item.section)}
                                                 >
                                                     {item.label}
-                                                </Link>
+                                                </a>
                                             </li>
                                         );
-                                    }
+                                    })}
+                                </ul>
+                            </nav>
 
-                                    return (
-                                        <li key={item.section}>
-                                            <a
-                                                href={isHomePage ? item.hash : `/${item.hash}`}
-                                                className={`nav-link-item${isActive ? ' is-active' : ''}`}
-                                                data-section={item.section}
-                                                onClick={(e) => handleSectionClick(e, item.section)}
-                                            >
-                                                {item.label}
-                                            </a>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                        </nav>
+                            <button
+                                type="button"
+                                className={`theme-toggle-btn${isDark ? ' is-dark' : ''}`}
+                                id="themeToggleBtn"
+                                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                                aria-pressed={isDark}
+                                disabled={isTransitioning}
+                                data-cursor="-opaque"
+                                onClick={(e) => toggleTheme(e)}
+                            >
+                                <i
+                                    className={isDark ? 'ri-sun-line' : 'ri-moon-clear-line'}
+                                    aria-hidden="true"
+                                />
+                                <span className="theme-toggle-label">
+                                    {isDark ? 'Light' : 'Dark'}
+                                </span>
+                            </button>
 
-                        {/* Mobile Menu Trigger */}
-                        <button
-                            type="button"
-                            className="nav-toggle"
-                            id="navToggle"
-                            aria-label="Open navigation menu"
-                            aria-expanded={isMobileOpen}
-                            aria-controls="mobileNavOverlay"
-                            onClick={openOverlay}
-                        >
-                            <span className="nav-toggle-label">Menu</span>
-                            <span className="nav-toggle-lines" aria-hidden="true">
-                                <span className="toggle-line" />
-                                <span className="toggle-line" />
-                            </span>
-                        </button>
+                            {/* Mobile Menu Trigger */}
+                            <button
+                                type="button"
+                                className="nav-toggle"
+                                id="navToggle"
+                                aria-label="Open navigation menu"
+                                aria-expanded={isMobileOpen}
+                                aria-controls="mobileNavOverlay"
+                                onClick={openOverlay}
+                            >
+                                <span className="nav-toggle-label">Menu</span>
+                                <span className="nav-toggle-lines" aria-hidden="true">
+                                    <span className="toggle-line" />
+                                    <span className="toggle-line" />
+                                </span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </header>

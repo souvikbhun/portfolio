@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleContactRequest } from './contactMailer.js';
+import { handleVisitorRequest } from './visitorCounter.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,6 +20,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.all('/api/contact', handleContactRequest);
+app.all('/api/visitors', handleVisitorRequest);
 
 if (fs.existsSync(distDir)) {
     app.use(express.static(distDir));

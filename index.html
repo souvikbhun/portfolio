@@ -11,6 +11,15 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,400&display=swap" rel="stylesheet" />
+	<script>
+		try {
+			var t = localStorage.getItem('sb_portfolio_theme');
+			if (t === 'dark') {
+				document.documentElement.setAttribute('data-theme', 'dark');
+				document.documentElement.style.colorScheme = 'dark';
+			}
+		} catch (e) {}
+	</script>
 </head>
 
 <body class="v-light">
